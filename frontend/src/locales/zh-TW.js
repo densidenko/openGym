@@ -2055,6 +2055,7 @@ export default {
   'deload': '減量',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': '懸吊訓練帶',
+  'rings': '吊環',
   'sandbag': '沙袋',
   'landmine': '地雷管',
   'weight plate': '槓片',

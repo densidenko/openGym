@@ -2062,6 +2062,7 @@ export default {
   'deload': '디로딩',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': '서스펜션 트레이너',
+  'rings': '링',
   'sandbag': '샌드백',
   'landmine': '랜드마인',
   'weight plate': '웨이트 플레이트',

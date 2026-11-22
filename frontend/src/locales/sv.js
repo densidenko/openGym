@@ -2083,6 +2083,7 @@ export default {
   'deload': 'avlastning',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'slingträning',
+  'rings': 'romerska ringar',
   'sandbag': 'sandsäck',
   'landmine': 'landmine',
   'weight plate': 'viktskiva',

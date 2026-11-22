@@ -2062,6 +2062,7 @@ export default {
   'deload': 'deload',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'süspansiyon antrenörü',
+  'rings': 'jimnastik halkaları',
   'sandbag': 'kum torbası',
   'landmine': 'landmine',
   'weight plate': 'ağırlık plakası',

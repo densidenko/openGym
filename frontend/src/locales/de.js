@@ -2082,6 +2082,7 @@ export default {
   'deload': 'Deload',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'Schlingentrainer',
+  'rings': 'Turnringe',
   'sandbag': 'Sandsack',
   'landmine': 'Landmine',
   'weight plate': 'Hantelscheibe',

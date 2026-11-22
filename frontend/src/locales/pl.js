@@ -2062,6 +2062,7 @@ export default {
   'deload': 'deload',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'trening zawieszeniowy',
+  'rings': 'kółka gimnastyczne',
   'sandbag': 'worek z piaskiem',
   'landmine': 'landmine',
   'weight plate': 'talerz obciążeniowy',

@@ -69,12 +69,15 @@ export function exAvailable(S, ex) {
 // It counts as having both until it is saved again, and the sheet shows them ticked.
 // Version 2 split the massage ball off the foam roller: a profile that had the roller kept the
 // ball exercises it always showed, again until it is saved.
-export const ACC_V = 2
+// Version 3 split the gymnastic rings off the suspension trainer, the same way.
+export const ACC_V = 3
 export function profileEquipment(p) {
   const have = p?.equipment || []
   if (!p || p.accV === ACC_V) return have
-  const add = (p.accV || 0) < 1 ? [...ACCESSORIES] : []
-  if (have.includes('roller')) add.push('massage ball')
+  const v = p.accV || 0
+  const add = v < 1 ? [...ACCESSORIES] : []
+  if (v < 2 && have.includes('roller')) add.push('massage ball')
+  if (v < 3 && have.includes('suspension trainer')) add.push('rings')
   return [...new Set([...have, ...add])]
 }
 

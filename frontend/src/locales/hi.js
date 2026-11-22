@@ -2062,6 +2062,7 @@ export default {
   'deload': 'डीलोड',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'सस्पेंशन ट्रेनर',
+  'rings': 'जिमनास्टिक रिंग्स',
   'sandbag': 'सैंडबैग',
   'landmine': 'लैंडमाइन',
   'weight plate': 'वेट प्लेट',

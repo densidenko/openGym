@@ -2058,7 +2058,8 @@ export default {
   'lighter': 'трохи легше',
   'deload': 'розвантаження',
   // --- exercise library: types, extra equipment ---
-  'suspension trainer': 'петлі для підвісних тренувань',
+  'suspension trainer': 'TRX (петлі)',
+  'rings': 'гімнастичні кільця',
   'sandbag': 'мішок з піском',
   'landmine': 'лендмайн',
   'weight plate': 'млинець',

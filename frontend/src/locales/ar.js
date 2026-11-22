@@ -2117,6 +2117,7 @@ export default {
   'deload': 'تفريغ',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'نظام التعليق',
+  'rings': 'حلقات الجمباز',
   'sandbag': 'كيس رمل',
   'landmine': 'لاندماين',
   'weight plate': 'قرص أوزان',

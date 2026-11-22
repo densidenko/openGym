@@ -157,3 +157,21 @@ describe('massage ball and foam roller', () => {
     expect(profileEquipment({ equipment: ['dumbbell'], accV: 1 })).toEqual(['dumbbell'])
   })
 })
+
+describe('rings and suspension trainer', () => {
+  test('are two pieces of kit', () => {
+    expect(EXIDX['5522'].eq).toBe('rings')
+    expect(EXIDX['1070'].eq).toBe('suspension trainer')
+    expect(ALL_EQUIPMENT).toContain('rings')
+    expect(eqAvailable(['suspension trainer'], EXIDX['4979'])).toBe(false)
+  })
+  test('a profile that had the straps keeps the ring work until saved again', () => {
+    expect(eqAvailable(profileEquipment({ equipment: ['suspension trainer'], accV: 2 }), EXIDX['4979'])).toBe(true)
+    expect(eqAvailable(profileEquipment({ equipment: ['suspension trainer'] }), EXIDX['4979'])).toBe(true)
+    expect(eqAvailable(profileEquipment({ equipment: ['dumbbell'], accV: 2 }), EXIDX['4979'])).toBe(false)
+    expect(eqAvailable(profileEquipment({ equipment: ['suspension trainer'], accV: ACC_V }), EXIDX['4979'])).toBe(false)
+  })
+  test('a version 2 profile that dropped the ball does not get it back', () => {
+    expect(profileEquipment({ equipment: ['roller'], accV: 2 })).toEqual(['roller'])
+  })
+})

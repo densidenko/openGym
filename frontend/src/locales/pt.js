@@ -2062,6 +2062,7 @@ export default {
   'deload': 'deload',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'treino em suspensão',
+  'rings': 'argolas',
   'sandbag': 'saco de areia',
   'landmine': 'landmine',
   'weight plate': 'disco de peso',

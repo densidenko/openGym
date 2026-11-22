@@ -2066,6 +2066,7 @@ export default {
   'deload': 'разгрузка',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'петли для подвесных тренировок',
+  'rings': 'гимнастические кольца',
   'sandbag': 'мешок с песком',
   'landmine': 'лендмайн',
   'weight plate': 'блин',

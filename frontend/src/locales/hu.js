@@ -2065,6 +2065,7 @@ export default {
   'deload': 'deload',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'felfüggesztéses edző',
+  'rings': 'gyűrűk',
   'sandbag': 'homokzsák',
   'landmine': 'landmine',
   'weight plate': 'súlytárcsa',

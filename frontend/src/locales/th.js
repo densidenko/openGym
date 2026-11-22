@@ -2073,6 +2073,7 @@ export default {
   'deload': 'ดีโหลด',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'อุปกรณ์เทรนแบบแขวน',
+  'rings': 'ห่วงยิมนาสติก',
   'sandbag': 'กระสอบทราย',
   'landmine': 'แลนด์ไมน์',
   'weight plate': 'แผ่นน้ำหนัก',

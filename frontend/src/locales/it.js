@@ -2062,6 +2062,7 @@ export default {
   'deload': 'scarico',
   // --- exercise library: types, extra equipment ---
   'suspension trainer': 'sospensione (TRX)',
+  'rings': 'anelli',
   'sandbag': 'sacco di sabbia',
   'landmine': 'landmine',
   'weight plate': 'disco',
