@@ -457,6 +457,20 @@ describe('CoachIntake — the answers themselves', () => {
     expect(mocks.S.coach.profile.equipment).toEqual([chips[2].textContent])
   })
 
+  it('offers a rings chip beside the TRX straps', () => {
+    mount(); walkTo('Equipment')
+    expect(find('.ob-chips .chip', 'rings')).toBeTruthy()
+  })
+
+  it('prefills the migrated kit: an old suspension trainer profile also has the rings', () => {
+    mocks.S.equipFilterOn = true
+    mocks.S.activeEquipId = 'p1'
+    mocks.S.equipProfiles = [{ id: 'p1', name: 'Home', equipment: ['suspension trainer'], accV: 2 }]
+    mount(); walkTo('Equipment')
+    const on = all('.ob-chips .chip.on').map(c => c.textContent.trim())
+    expect(on).toEqual(expect.arrayContaining(['suspension trainer', 'rings']))
+  })
+
   it('the quick length chips and the two wheels write the same field', () => {
     mount(); walkTo('Session length')
     tap('.ob-quick .chip', '90')

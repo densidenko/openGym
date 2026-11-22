@@ -21,7 +21,7 @@ import { consentTarget, allowAi } from '../lib/coach-consent.js'
 import { DEMO } from '../lib/demo.js'
 import { useCoachGate } from '../lib/use-coach-gate.js'
 import { MOBILE } from '../lib/mobile.js'
-import { activeProfile } from '../lib/equipment.js'
+import { activeProfile, profileEquipment } from '../lib/equipment.js'
 import Icon from '../components/Icon.jsx'
 import { Button, TextArea } from '../components/ui.jsx'
 import { HourMinuteWheel } from '../components/DurationWheel.jsx'
@@ -45,11 +45,13 @@ const EXPERIENCE = [
 ]
 
 // Equipment options come from the library's own taxonomy, most common first, so every choice
-// on screen has exercises behind it.
+// on screen has exercises behind it. Rings are rarer but sit beside the TRX straps chip, so
+// they are always offered.
 const EQUIPMENT = (() => {
   const count = {}
   EXDB.forEach(e => { if (e.eq) count[e.eq] = (count[e.eq] || 0) + 1 })
-  return Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 14)
+  const top = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 14)
+  return top.includes('rings') ? top : [...top, 'rings']
 })()
 
 const QUICK_MIN = [30, 45, 60, 90]
@@ -77,7 +79,7 @@ export default function CoachIntake() {
   const [p, setP] = useState(() => ({
     goal: null, experience: null, daysPerWeek: 3, preferredDays: defaultTrainingDays(3),
     // A home gym already set up under Settings → Equipment is the best first guess here.
-    sessionMin: 60, equipment: (activeProfile(S)?.equipment || []).filter(e => EQUIPMENT.includes(e)), limitations: '', likes: '', dislikes: '', notes: '',
+    sessionMin: 60, equipment: profileEquipment(activeProfile(S)).filter(e => EQUIPMENT.includes(e)), limitations: '', likes: '', dislikes: '', notes: '',
     ...(S.coach?.profile || {})
   }))
   const set = patch => setP(v => ({ ...v, ...patch }))
