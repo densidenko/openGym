@@ -20,5 +20,16 @@
     "Lower with control to full arm extension.",
     "Walk your feet forward to make it harder."
   ],
+  "mistakes": [
+    "Letting the hips sag",
+    "Shrugging the shoulders toward the ears",
+    "Pulling with the arms only, without squeezing the shoulder blades",
+    "Dropping fast at the bottom instead of lowering under control"
+  ],
+  "tips": [
+    "Start each rep by pulling your shoulder blades back, then bend the elbows.",
+    "Keep the straps taut and your body in one line from head to heels.",
+    "To make it easier, step your feet back and stand more upright."
+  ],
   "textSource": "opengym"
 }

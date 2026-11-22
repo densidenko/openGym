@@ -17,7 +17,18 @@
     "Curl your hands toward your forehead.",
     "Keep your elbows high.",
     "Lower slowly.",
-    "Keep your body straight."
+    "Keep your body straight.",
+    "Walk your feet closer to the anchor to make it harder."
+  ],
+  "mistakes": [
+    "Dropping the elbows so the back does the pulling",
+    "Letting the hips sag or bend",
+    "Falling back fast instead of lowering under control"
+  ],
+  "tips": [
+    "Keep your elbows at shoulder height and bend only at the elbows.",
+    "Keep the straps taut the whole set. If they go slack, you have lost tension.",
+    "Squeeze your glutes so your body stays in one line from head to heels."
   ],
   "textSource": "opengym"
 }

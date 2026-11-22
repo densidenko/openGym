@@ -19,5 +19,16 @@
     "Stand up.",
     "Switch legs."
   ],
+  "mistakes": [
+    "Pulling yourself up with the arms",
+    "Letting the knee cave inward",
+    "Lifting the standing heel off the floor",
+    "Dropping into the bottom without control"
+  ],
+  "tips": [
+    "Keep the straps taut, but let the leg do the work and pull only as much as you need to balance.",
+    "Push your hips back as you lower, as if sitting into a chair.",
+    "Use less help from the straps as you get stronger, until you need them only for balance."
+  ],
   "textSource": "opengym"
 }
