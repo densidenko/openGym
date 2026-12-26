@@ -11,7 +11,7 @@ import { useUI } from './store/useUI.js'
 import { exercisePicker } from './sheets.jsx'
 import Library from './views/Library.jsx'
 import { registerExerciseAliases } from './lib/exercise-aliases.js'
-import { EXDB, searchExercises } from './lib/exercises.js'
+import { EXDB, searchExercises } from './lib/exercises.ts'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const mounted = []
@@ -32,6 +32,9 @@ function type(el, value) {
   el.dispatchEvent(new Event('input', { bubbles: true }))
 }
 const chip = (host, text) => [...host.querySelectorAll('.chips .chip')].find(b => b.textContent.trim() === text)
+// Every body part again: the picker's "All" chip, or in the Library (one filter row since 1.4.5,
+// P7) a second tap on the chosen body part.
+const allParts = host => chip(host, 'All') || host.querySelector('.lib-filters .chip.on[aria-pressed="true"]')
 const count = host => host.querySelector('.search .search-count')
 
 beforeEach(() => {
@@ -67,9 +70,9 @@ describe('exercise search result count', () => {
       expect(count(host).textContent).toBe('1')
       expect(host.textContent).toContain('Custom shoulder press')
       act(() => type(input, 'Zentara lift'))
-      act(() => chip(host, 'neck').click())
+      act(() => chip(host, 'Neck').click())
       expect(count(host).textContent).toBe('0')
-      act(() => chip(host, 'All').click())
+      act(() => allParts(host).click())
       expect(count(host).textContent).toBe('1')
       update(s => { s.exAliases['1162'] = ['Summit lift'] })
       expect(count(host).textContent).toBe('0')
@@ -103,11 +106,11 @@ describe('exercise search result count', () => {
 
     it(`${where}: counts a body-part filter too, and reads "1 exercise" for one`, () => {
       const host = open()
-      act(() => chip(host, 'neck').click())
+      act(() => chip(host, 'Neck').click())
       const neck = EXDB.filter(e => e.bp === 'neck').length
       expect(Number(count(host).textContent)).toBe(neck)
       const one = EXDB.find(e => searchExercises(EXDB, e.n).length === 1)
-      act(() => chip(host, 'All').click())
+      act(() => allParts(host).click())
       act(() => type(host.querySelector('.search input'), one.n))
       expect(count(host).textContent).toBe('1')
       expect(count(host).getAttribute('aria-label')).toBe('1 exercise')
