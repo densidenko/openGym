@@ -122,15 +122,15 @@ describe('muscle names in the rows and tags (QA C9)', () => {
 
   // The muscle row used to sit above all eleven body parts, five of them spelled like muscles.
   // The zone now narrows the muscles, and once one is picked its part in each exercise is the filter.
-  it('Muscles explorer narrows muscles by group and rows by the part the muscle plays', () => {
+  it('Muscles explorer narrows muscles by zone and rows by the part the muscle plays', () => {
     seed(custom())
     const host = render(<MuscleExplorer onDetail={vi.fn()} onPlan={vi.fn()} />)
-    const chips = () => [...host.querySelectorAll('.chips:not(.mx-groups) > .chip[aria-pressed]')].map(e => e.textContent.replace(/\s*\d+$/, ''))
+    const chips = () => [...host.querySelectorAll('.chips:not(.tabs) > .chip[aria-pressed]')].map(e => e.textContent.replace(/\s*\d+$/, ''))
     const tap = (sel, text) => act(() => [...host.querySelectorAll(sel)].find(e => e.textContent.startsWith(text)).click())
-    tap('.mx-groups .chip', 'Legs')
+    tap('.tabs .chip', 'Upper legs')
     expect(chips()).toEqual(expect.arrayContaining(['Glutes', 'Quads', 'Hamstrings']))
     expect(chips()).not.toContain('Biceps')
-    tap('.chips:not(.mx-groups) > .chip', 'Glutes')
+    tap('.chips:not(.tabs) > .chip', 'Glutes')
     act(() => type(host.querySelector('.search input'), 'QA Custom'))
     expect(rowFor(host, 'QA Custom Thrust').querySelector('.ss').textContent).toBe('Main muscle · barbell')
     tap('.chip', 'Helper muscle')
@@ -138,9 +138,9 @@ describe('muscle names in the rows and tags (QA C9)', () => {
     tap('.chip', 'Main muscle')
     expect(rowFor(host, 'QA Custom Thrust')).toBeTruthy()
     // Under a muscle it only helps with, the row names its main one.
-    tap('.chip', 'All')
-    tap('.chips:not(.mx-groups) > .chip', 'Glutes')
-    tap('.chips:not(.mx-groups) > .chip', 'Hip flexors')
+    tap('.chips:not(.tabs) > .chip', 'All')
+    tap('.chips:not(.tabs) > .chip', 'Glutes')
+    tap('.chips:not(.tabs) > .chip', 'Hip flexors')
     expect(rowFor(host, 'QA Custom Thrust').querySelector('.ss').textContent).toBe('Helper muscle · Main: Glutes · barbell')
   })
 })

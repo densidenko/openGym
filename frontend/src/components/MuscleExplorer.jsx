@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { searchWithBrands } from '../lib/brand-search.js'
 import { allExercises, byEquipment, togglePick } from '../lib/exercises.ts'
 import { activeProfile, exAvailable } from '../lib/equipment.js'
 import { bestWeightFor } from '../lib/history.ts'
 import { fmtNum, exCount, exerciseNameText, capFirst } from '../lib/format.ts'
-import { MUSCLES, MUSCLE_NAME, musclesOf } from '../lib/muscles.ts'
-import { MUSCLE_GROUPS, groupTerm, groupOfTerm, matchesTerms, toggleTerm, shownMuscles, termsWeight } from '../lib/muscle-filter.js'
+import { MUSCLES, MUSCLE_NAME, ZONES, musclesOf, zoneOf } from '../lib/muscles.ts'
+import { matchesTerms, toggleTerm, termsWeight } from '../lib/muscle-filter.js'
+import { MINOR } from '../lib/session-builder.js'
 import { t, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { nameIn } from '../lib/a11y-name.js'
 import BodyMap from './BodyMap.jsx'
@@ -14,20 +15,23 @@ import { Thumb } from './Media.jsx'
 import Icon from './Icon.jsx'
 import ExerciseViewToggle from './ExerciseViewToggle.jsx'
 import { Button, Segmented } from './ui.jsx'
+import { useRevealActiveChip } from '../lib/use-sheet-keyboard.js'
 import { useAutoMore } from '../lib/use-auto-more.js'
 import { favIds, isFav, sortFavouritesFirst } from '../lib/favourites.js'
 
 const FAV = '☆'
+const ZONE_MUSCLES = Object.values(ZONES).flat()
 
 // One explorer for the Library and every catalogue picker. Supplying `onPick` turns
 // a result into a selection; without it the explorer behaves like the normal Library.
 export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pickIcon = 'plus', initial = null }) {
   const S = useStore(s => s.S)
-  // The filter (#885, #900, lib/muscle-filter.js): muscles and groups, AND by default. A group
-  // chip picks the whole group and opens its muscles in the strip below, to pick one instead.
+  // The filter (#885, #900, lib/muscle-filter.js): one muscle or several, AND by default.
   const [terms, setTerms] = useState(() => (initial ? [initial] : []))
   const [match, setMatch] = useState('all')
-  const [openGroup, setOpenGroup] = useState(null)
+  // The zone (a catalogue body part) narrows the muscle chips to its own; on its own, with no
+  // muscle picked, it lists the zone's exercises the way the Library's body-part chips do.
+  const [zone, setZone] = useState(() => (initial ? zoneOf(initial) : ''))
   const [q, setQ] = useState('')
   // '' (both), 'primary', 'secondary' for the picked muscles, or FAV.
   const [role, setRole] = useState('')
@@ -35,6 +39,10 @@ export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pick
   const [shown, setShown] = useState(40)
   const [showAll, setShowAll] = useState(false)   // ignore the active equipment profile for this session
   const moreRef = useAutoMore(() => setShown(s => s + 40))
+  // A muscle tapped on the map picks its zone and its chip, either of which can be off the strip.
+  const zoneRow = useRef(null), muscleRow = useRef(null)
+  useRevealActiveChip(zoneRow, zone)
+  useRevealActiveChip(muscleRow, terms.at(-1))
   // Same rule as the Library and the picker: the active equipment profile narrows the catalogue
   // (and the per-muscle counts) unless the user asks for everything.
   const profile = activeProfile(S)
@@ -53,46 +61,50 @@ export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pick
     return n
   }, [catalog])
   const reset = () => { setEq([]); setShown(40) }
-  const pick = muscle => { setTerms(cur => toggleTerm(cur, muscle)); reset() }
-  const pickGroup = g => {
-    // A group of one muscle is just that muscle.
-    if (g.muscles.length === 1) { pick(g.muscles[0]); return }
-    const term = groupTerm(g.id)
-    const on = terms.includes(term)
-    setTerms(cur => toggleTerm(cur, term))
-    setOpenGroup(on && openGroup === g.id ? null : g.id)
-    reset()
+  // A picked muscle opens its zone, so the muscle row keeps only the muscles next to it.
+  const pick = muscle => {
+    if (!terms.includes(muscle)) setZone(zoneOf(muscle))
+    setTerms(cur => toggleTerm(cur, muscle)); reset()
   }
-  const clearAll = () => { setTerms([]); setOpenGroup(null); reset() }
+  // A zone keeps only its own picked muscles; "All" keeps every one, to combine zones. A zone with
+  // one muscle (Lower arms) picks it: the chip row would offer nothing else.
+  const pickZone = z => {
+    const own = ZONES[z] || ZONE_MUSCLES
+    setZone(z); setTerms(cur => own.length === 1 ? own : cur.filter(m => own.includes(m))); reset()
+  }
+  const clearAll = () => { setTerms([]); setZone(''); reset() }
   const selected = terms.length > 0
-  const lit = shownMuscles(terms)
-  const termName = term => { const g = groupOfTerm(term); return g ? t(g.name) : t(MUSCLE_NAME[term]) }
   const targeted = useMemo(() => {
-    if (!terms.length) return []
+    if (!terms.length) return zone ? catalog.filter(e => e.bp === zone) : []
     const hits = catalog.filter(e => matchesTerms(musclesOf(e), terms, match))
-    // One muscle keeps the catalogue's order; a group or several rank by the most-worked of them.
-    if (terms.length === 1 && !groupOfTerm(terms[0])) return hits
+    // One muscle keeps the catalogue's order; several rank by the most-worked of them.
+    if (terms.length === 1) return hits
     return hits.map((e, i) => [e, termsWeight(musclesOf(e), terms), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0])
-  }, [catalog, terms, match])
-  // The picker's Favourites chip (#669), here for the chosen muscle: '☆' in place of a role.
-  const isPrimary = e => { const w = musclesOf(e); return lit.some(m => w[m] === 1) }
+  }, [catalog, terms, match, zone])
+  // The picker's Favourites chip (#669), here for the chosen muscle or zone: '☆' in place of a role.
+  const isPrimary = e => { const w = musclesOf(e); return terms.some(m => w[m] === 1) }
   const primaries = targeted.filter(isPrimary).length
   const favOn = role === FAV
+  const roleOn = selected || favOn ? role : ''   // a zone alone has no main or helper muscle
   const favHere = targeted.filter(e => isFav(S, e.id)).length
   const base = searchWithBrands(targeted.filter(e => favOn ? isFav(S, e.id)
-    : role === 'primary' ? isPrimary(e) : role === 'secondary' ? !isPrimary(e) : true), S, q)
+    : roleOn === 'primary' ? isPrimary(e) : roleOn === 'secondary' ? !isPrimary(e) : true), S, q)
   const { opts: eqOpts, on: eqOn, list: byEq } = byEquipment(base, eq)
   // Favourites float to the top of whatever the filters left (issue #6), the rest keeps its order.
   const exercises = sortFavouritesFirst(byEq, S)
   const choose = ex => onPick ? onPick(ex) : onDetail(ex)
-  const roleChip = (value, label, n) => <button className={'chip nocap' + (role === value ? ' on' : '')}
+  const roleChip = (value, label, n) => <button className={'chip nocap' + (roleOn === value ? ' on' : '')}
     onClick={() => { setRole(value); if (!value) setEq([]); setShown(40) }}>{label}{n != null && <> <span className="dim">{fmtNum(n)}</span></>}</button>
-  // A helper row names the exercise's main muscle.
-  const rowRole = e => isPrimary(e) ? t('Main muscle')
-    : `${t('Helper muscle')} · ${t('Main: {0}', capFirst(t(MUSCLE_NAME[e.tg] || e.tg || e.bp)))}`
+  // Under a zone the row names the exercise's target; once a muscle is picked, the part that
+  // muscle plays, and a helper row names the exercise's main muscle.
+  const rowRole = e => {
+    const target = capFirst(t(MUSCLE_NAME[e.tg] || e.tg || e.bp))
+    if (!selected) return target
+    return isPrimary(e) ? t('Main muscle') : `${t('Helper muscle')} · ${t('Main: {0}', target)}`
+  }
   // The live count and the × of the Library's search (#338): the count while a search or a
   // filter narrows the muscle's list, the × while there is text.
-  const narrowed = !!(q.trim() || role || eqOn.length || terms.length > 1)
+  const narrowed = !!(q.trim() || roleOn || eqOn.length || terms.length > 1)
 
   return <>
     {profile && <div className="small dim row" style={{ margin: '-4px 2px 10px', gap: 6, alignItems: 'center' }}>
@@ -103,19 +115,13 @@ export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pick
       </button>
     </div>}
     <div className="card">
-      <BodyMap className="tappable" body={S.body} selected={lit} onMuscle={pick} />
-      <div className="chips mx-groups" style={{ marginTop: 10 }} role="group" aria-label={t('Muscle groups')}>
-        {MUSCLE_GROUPS.map(g => {
-          const single = g.muscles.length === 1
-          const on = single ? terms.includes(g.muscles[0]) : terms.includes(groupTerm(g.id))
-          return <button key={g.id} className={'chip' + (on ? ' on' : '')} aria-pressed={on}
-            aria-expanded={single ? undefined : openGroup === g.id} onClick={() => pickGroup(g)}>
-            {capFirst(t(g.name))}{!single && <Icon name={openGroup === g.id ? 'chevronUp' : 'chevronDown'} className="mx-chev" />}
-          </button>
-        })}
+      <BodyMap className="tappable" body={S.body} selected={terms} onMuscle={pick} />
+      <div ref={zoneRow} className="chips tabs" style={{ marginTop: 10 }} role="group" aria-label={t('Body part')}>
+        {['', ...Object.keys(ZONES)].map(z => <button key={z} className={'chip nocap' + (zone === z ? ' on' : '')}
+          aria-pressed={zone === z} onClick={() => pickZone(z)}>{z ? capFirst(t(z)) : t('All')}</button>)}
       </div>
-      <div className="chips" style={{ marginTop: 8 }}>
-        {(MUSCLE_GROUPS.find(g => g.id === openGroup)?.muscles || MUSCLES).map(m => <button key={m} className={'chip' + (terms.includes(m) ? ' on' : '')}
+      <div ref={muscleRow} className="chips" style={{ marginTop: 8 }}>
+        {(ZONES[zone] || ZONE_MUSCLES).map(m => <button key={m} className={'chip' + (terms.includes(m) ? ' on' : '')}
           aria-pressed={terms.includes(m)} onClick={() => pick(m)}>
           {capFirst(t(MUSCLE_NAME[m]))} <span className="dim">{counts[m]}</span>
         </button>)}
@@ -125,15 +131,15 @@ export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pick
           options={[{ value: 'all', label: t('All of them') }, { value: 'any', label: t('Any of them') }]} />
       </div>}
       {/* Tap muscles, get a session (components/SessionBuilder.jsx), on the Library's explorer only. */}
-      {onBuild && selected && <Button variant="primary" icon="sparkles" className="mx-build" onClick={() => onBuild(terms)} data-build-session>
+      {onBuild && (selected || zone) && <Button variant="primary" icon="sparkles" className="mx-build" onClick={() => onBuild(selected ? terms : ZONES[zone].filter(m => !MINOR.has(m)))} data-build-session>
         {t('Build a session')}</Button>}
     </div>
 
-    {!selected && onPick && <div className="empty"><div className="ico"><Icon name="figureStrength" /></div>{t('Choose a muscle to see exercises that train it.')}</div>}
+    {!selected && !zone && onPick && <div className="empty"><div className="ico"><Icon name="figureStrength" /></div>{t('Choose a muscle to see exercises that train it.')}</div>}
 
-    {selected && <>
+    {(selected || zone) && <>
       <div className="row between" style={{ margin: '2px 0 10px' }}>
-        <h4 className="sec" style={{ margin: 0 }}>{t('Exercises for {0}', terms.map(termName).join(match === 'all' ? ' + ' : ' / '))}</h4>
+        <h4 className="sec" style={{ margin: 0 }}>{t('Exercises for {0}', selected ? terms.map(m => t(MUSCLE_NAME[m])).join(match === 'all' ? ' + ' : ' / ') : capFirst(t(zone)))}</h4>
         <Button size="sm" variant="ghost" onClick={clearAll}>{t('Clear selection')}</Button>
       </div>
       <div className="search-row" style={{ marginBottom: 10 }}><div className={'search' + (narrowed ? ' has-count' : '') + (q ? ' has-clear' : '')}><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
@@ -144,12 +150,12 @@ export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pick
       {/* Changing the role keeps the equipment filter (issue #71, same rule as Library): the
           eqOn fallback above drops it only for this view if the role has nothing under it,
           without forgetting the choice. "All" clears it, since it spans both roles. */}
-      <div className="chips" style={{ marginBottom: eqOpts.length > 1 ? 8 : 12 }}>
+      {(selected || favIds(S).length > 0) && <div className="chips" style={{ marginBottom: eqOpts.length > 1 ? 8 : 12 }}>
         {favIds(S).length > 0 && <button className={'chip' + (favOn ? ' on' : '')} onClick={() => { setRole(FAV); setEq([]); setShown(40) }}><Icon name="starFill" className="fav-star" />{t('Favourites')} ({favHere})</button>}
         {roleChip('', t('All'))}
-        {roleChip('primary', t('Main muscle'), primaries)}
-        {roleChip('secondary', t('Helper muscle'), targeted.length - primaries)}
-      </div>
+        {selected && roleChip('primary', t('Main muscle'), primaries)}
+        {selected && roleChip('secondary', t('Helper muscle'), targeted.length - primaries)}
+      </div>}
       {eqOpts.length > 1 && <div className="chips" style={{ marginBottom: 12 }}>
         <button className={'chip nocap' + (!eqOn.length ? ' on' : '')} aria-pressed={!eqOn.length} onClick={() => { setEq([]); setShown(40) }}>{t('Any equipment')}</button>
         {eqOpts.map(x => <button key={x} className={'chip' + (eqOn.includes(x) ? ' on' : '')} aria-pressed={eqOn.includes(x)} onClick={() => { setEq(e => togglePick(e, x)); setShown(40) }}>{capFirst(t(x))}</button>)}
