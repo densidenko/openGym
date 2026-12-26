@@ -66,7 +66,7 @@ function historyOf (S) {
 
 // Muscles a group stands for but that do not get a slot of their own when only the group was
 // tapped ("Legs" is squats, hinges and calves, not a hip-flexor drill). Tapped by name, they do.
-export const MINOR = new Set(['hip-flexors', 'tibialis', 'adductors', 'serratus', 'forearm'])
+const MINOR = new Set(['hip-flexors', 'tibialis', 'adductors', 'serratus', 'forearm'])
 // The big multi-joint movements, by name: they go first, take longer rests and fewer reps.
 const COMPOUND = /press|row\b|rows\b|squat|deadlift|lunge|pull-?ups?|chin-?ups?|\bdips?\b|thrust|clean|snatch|push-?ups?|pulldown|step-?up|good morning|swing/i
 // Variants the catalogue keeps for completeness: a second take ("v. 2"), one on a ball, a single

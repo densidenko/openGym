@@ -154,11 +154,11 @@ describe('MuscleExplorer Favourites chip', () => {
   })
 })
 
-// #885, #900: several muscles at once, AND by default, under the body-part zones as tabs.
-describe('MuscleExplorer with several muscles and zones', () => {
+// #885, #900: several muscles at once, AND by default, and groups that open into their muscles.
+describe('MuscleExplorer with several muscles and groups', () => {
   const rows = host => host.querySelectorAll('.list .item').length
   const count = host => { const c = host.querySelector('.search .search-count'); return c ? Number(c.textContent.replace(/\D/g, '')) : null }
-  const tab = (host, name) => [...host.querySelectorAll('.tabs .chip')].find(b => b.textContent.trim() === name)
+  const groupChip = (host, name) => [...host.querySelectorAll('.mx-groups .chip')].find(b => b.textContent.trim() === name)
   it('two muscles show what trains both, and Any of them widens it again', async () => {
     const { allExercises } = await import('../lib/exercises.ts')
     const { musclesOf } = await import('../lib/muscles.ts')
@@ -175,55 +175,20 @@ describe('MuscleExplorer with several muscles and zones', () => {
     expect(count(host)).toBeGreaterThan(both)
     expect(host.textContent).toContain('Exercises for Quads / Hamstrings')
   })
-  it('has a tab for each of the eight body parts, after All', () => {
-    const host = render()
-    expect([...host.querySelectorAll('.tabs .chip')].map(b => b.textContent)).toEqual(
-      ['All', 'Shoulders', 'Chest', 'Back', 'Upper arms', 'Lower arms', 'Waist', 'Upper legs', 'Lower legs'])
-    expect(isOn(tab(host, 'All'))).toBe(true)
-  })
-  it('a zone lists its own body part only, narrows the muscles and names each target', async () => {
-    const { allExercises } = await import('../lib/exercises.ts')
-    const { fmtNum } = await import('../lib/format.ts')
-    mocks.S.favEx = [allExercises(mocks.S).find(e => e.bp === 'upper legs').id]
-    const onBuild = vi.fn()
-    const host = render({ onDetail: vi.fn(), onBuild })
-    act(() => { tab(host, 'Upper legs').click() })
-    expect(host.textContent).toContain('Exercises for Upper legs')
-    expect(muscleChip(host, 'Quads')).toBeTruthy()
-    expect(muscleChip(host, 'Biceps')).toBeUndefined()
-    expect(muscleChip(host, 'Calves')).toBeUndefined()
-    expect(muscleChip(host, 'Main muscle')).toBeUndefined()
-    expect(host.querySelector('.list .ss').textContent).not.toMatch(/Main|Helper/)
-    act(() => { host.querySelector('[data-build-session]').click() })
-    expect(onBuild).toHaveBeenCalledWith(['gluteal', 'quadriceps', 'hamstring'])
-    // every row under the zone is of that body part: "barbell" narrows it, so the count shows
-    act(() => { chipByText(host, 'Barbell').click() })
-    const own = allExercises(mocks.S).filter(e => e.bp === 'upper legs' && e.eq === 'barbell').length
-    expect(host.querySelector('.search-count').textContent).toBe(fmtNum(own))
-  })
-  it('a picked muscle opens its zone; another zone drops it, All keeps it to combine zones', () => {
+  it('a group picks all of its muscles and opens them; one of them then stands for itself', () => {
     const host = render({ onDetail: vi.fn() })
-    act(() => { muscleChip(host, 'Biceps').click() })
-    expect(isOn(tab(host, 'Upper arms'))).toBe(true)
-    act(() => { tab(host, 'All').click() })
+    act(() => { groupChip(host, 'Legs').click() })
+    expect(isOn(groupChip(host, 'Legs'))).toBe(true)
+    expect(groupChip(host, 'Legs').getAttribute('aria-expanded')).toBe('true')
+    expect(host.textContent).toContain('Exercises for Legs')
+    // the strip below holds only the legs now
+    expect(muscleChip(host, 'Biceps')).toBeUndefined()
+    expect(rows(host)).toBeGreaterThan(0)
     act(() => { muscleChip(host, 'Calves').click() })
-    expect(isOn(tab(host, 'Lower legs'))).toBe(true)
-    expect(host.textContent).toContain('Exercises for Biceps + Calves')
-    act(() => { tab(host, 'Lower legs').click() })
+    expect(isOn(groupChip(host, 'Legs'))).toBe(false)
     expect(host.textContent).toContain('Exercises for Calves')
-    act(() => { tab(host, 'Lower arms').click() })
-    expect(host.textContent).toContain('Exercises for Forearms')
     act(() => { [...host.querySelectorAll('button')].find(b => b.textContent === 'Clear selection').click() })
     expect(host.textContent).not.toContain('Exercises for')
-    expect(isOn(tab(host, 'All'))).toBe(true)
-  })
-  it('a muscle tapped on the map opens its zone', async () => {
-    const host = render({ onDetail: vi.fn() })
-    const chest = () => host.querySelector('.bm-v [role="button"][aria-label="Chest"]')
-    await vi.waitFor(async () => { await act(async () => {}); expect(chest()).toBeTruthy() })
-    act(() => { chest().dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(isOn(tab(host, 'Chest'))).toBe(true)
-    expect(host.textContent).toContain('Exercises for Chest')
   })
 })
 
