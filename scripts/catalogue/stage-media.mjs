@@ -46,4 +46,10 @@ const dest = path.join(out, 'exercise-media')
 const stills = copyDir(path.join(media, 'still'), path.join(dest, 'still'), '.webp')
 const clips = copyDir(clipFrom, path.join(dest, 'clip'), clipExt)
 fs.copyFileSync(path.join(media, 'NOTICE.md'), path.join(dest, 'NOTICE.md'))
-console.log(`media: ${stills} stills, ${clips} animations${appDir ? ' (app size)' : ''} -> ${path.relative(ROOT, out) || out}`)
+// openGym's own animations (catalogue/media-own, AGPL, rendered by scripts/media/own-animation):
+// the same files at every size, MP4 and animated WebP both in the repository.
+const own = path.join(ROOT, 'catalogue/media-own')
+const ownStills = copyDir(path.join(own, 'still'), path.join(dest, 'still'), '.webp')
+const ownClips = copyDir(path.join(own, 'clip'), path.join(dest, 'clip'), clipExt)
+fs.copyFileSync(path.join(own, 'NOTICE.md'), path.join(dest, 'NOTICE-own.md'))
+console.log(`media: ${stills + ownStills} stills, ${clips + ownClips} animations${appDir ? ' (app size)' : ''} -> ${path.relative(ROOT, out) || out}`)

@@ -64412,5 +64412,18 @@
       "Pysäytä liike hetkeksi ylhäällä ja laske vasen kantapää hitaasti takaisin aloitusasentoon.",
       "Tee haluamasi määrä toistoja ja vaihda sitten oikeaan jalkaan."
     ]
+  },
+  "12019": {
+    "name": "Yhden jalan romanialainen maastaveto käsipainolla, takajalka penkillä, pakarapainotus",
+    "description": "Yhden jalan romanialainen maastaveto, jossa takajalka on penkillä ja etummainen polvi koukistuu syvään. Kun polvi koukistuu lantion siirtyessä taakse, venytys siirtyy takareisistä pakaroihin.",
+    "instructions": [
+      "Seiso askeleen päässä penkin edessä ja pidä yhtä käsipainoa takajalan puoleisessa kädessä.",
+      "Aseta takajalan jalkapöytä penkille ja siirrä paino etujalalle. Penkki auttaa vain tasapainossa.",
+      "Työnnä lantiota taakse ja anna etummaisen polven koukistua niin paljon kuin se pystyy. Pidä sääri pystysuorassa, jotta polvi ei liiku eteenpäin.",
+      "Laske käsipaino läheltä etummaista säärtä noin säären puoliväliin, selkä suorana ja ylävartalo eteen kallistettuna.",
+      "Pysähdy, kun tunnet venytyksen syvällä etujalan pakarassa.",
+      "Ponnista koko etujalkaterällä ja purista pakaraa, kunnes seisot suorana.",
+      "Tee sarja loppuun ja vaihda jalkaa."
+    ]
   }
 }

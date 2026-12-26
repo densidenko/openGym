@@ -52,6 +52,10 @@ The exercise stills and animations in `catalogue/media/` (and inside the publish
 images and app packages) are licensed to openGym by Gym visual. **They are not covered by
 openGym's AGPL** and not by any licence of the exercise text below.
 
+The exception is `catalogue/media-own/`: openGym's own stills and animations, rendered from code
+by `scripts/media/own-animation` and licensed under the AGPL like the rest of openGym (see
+`catalogue/media-own/NOTICE.md`). Everything else below is about Gym visual's media.
+
 > © Aliaksandr Makatserchyk, Gym visual, gymvisual.com (reuse is governed by Gym visual's Terms & Conditions; obtain your own license there before reusing the media). NOTICE TO DEVELOPERS: The exercise animations included in this project are provided strictly for use within the openGym application. Third parties have no rights to reuse, extract, or integrate these media assets into independent apps, websites, or commercial products. To use these animations for your own software, you must obtain a license directly from gymvisual.com.
 
 What that means in practice:

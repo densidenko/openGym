@@ -1,0 +1,13 @@
+{
+  "name": "opengym-own-animation",
+  "private": true,
+  "description": "Renders openGym's own exercise animations (catalogue/media-own) from code. A release tool, not part of the app.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0",
+    "three": "^0.180.0"
+  }
+}
