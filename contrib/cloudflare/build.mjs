@@ -4,7 +4,7 @@
 // isolate, so its db, its timers and its storage would belong to the object that is gone. As a
 // function it is evaluated once per object. api/ itself is not changed.
 import { build } from 'esbuild';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -36,7 +36,7 @@ const out = await build({
   entryPoints: [here('../../api/server.js')],
   bundle: true, write: false, format: 'cjs', platform: 'node', target: 'es2024', legalComments: 'none',
   external: ['@anthropic-ai/claude-agent-sdk'],
-  define: { 'import.meta.url': '"file:///app/server.js"' },
+  define: { 'import.meta.url': '"file:///app/server.js"', fetch: '__host.fetch', 'globalThis.fetch': '__host.fetch' },
   plugins: [host], logLevel: 'warning', logOverride: { 'empty-import-meta': 'silent' },
 });
 
@@ -47,6 +47,8 @@ ${names.map((n, i) => `import * as m${i} from 'node:${n}';`).join('\n')}
 import { setTimeout, clearTimeout, setInterval, clearInterval, setImmediate } from 'node:timers';
 const plain = m => m.default ?? m;
 export const modules = { ${names.map((n, i) => `${JSON.stringify(n)}: plain(m${i})`).join(', ')} };
+// Read from beside the code: the licensed media nobody may share.
+export const files = { '/app/catalogue-hashes.json': ${JSON.stringify(readFileSync(here('../../api/library/catalogue-hashes.json'), 'utf8'))} };
 export function boot(__host) {
   const process = __host.process, module = { exports: {} }, exports = module.exports;
   const require = n => { throw Object.assign(new Error('Cannot find module ' + n), { code: 'MODULE_NOT_FOUND' }); };

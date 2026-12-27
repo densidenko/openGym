@@ -22,6 +22,9 @@ in `.dev.vars` and run `npx wrangler dev --local-upstream localhost:8787`.
 What is different from the Docker setup:
 
 - The AI Coach is off (`COACH_DISABLED`): its CLI adapters need child processes, and the rest has not been tried here.
+- Sign-in through a provider (OIDC) works, but not with ID tokens signed with PS256, PS384 or PS512:
+  the runtime cannot check those, so they are refused.
+- The optional MCP container is not part of this.
 - There is no shell, so no `node recover.js`. Keep a second way into the owner's profile (another
   passkey on another device), or a second admin.
 - There is no `./data` to copy. Export your profile from Settings: that is the only backup.

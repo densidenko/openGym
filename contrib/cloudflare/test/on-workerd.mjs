@@ -12,13 +12,16 @@ import path from 'node:path';
 if (path.basename(process.argv[1] || '') === 'server.js') {
   const { Miniflare, convertV4MiniflareOptions } = await import('miniflare');
   const env = process.env, dir = env.DATA_DIR;
-  const NAMES = /^(ADMIN_UIDS|ALLOW|AUDIT|BODY_TIMEOUT|COACH|DEFAULT_LANG|FIRST_USER|INVITE|MEDIA|ORIGIN|PASSWORD|REMINDER|RP_|SESSION|STATE_CACHE|TRUST_PROXY|VAPID)/;
+  // The settings api/ reads, by the names in its bundle; the runner's own environment stays out.
+  const code = fs.readFileSync(new URL('../dist/api.js', import.meta.url), 'utf8');
+  const OWN = new Set(['DATA_DIR', 'PORT', 'HOME', 'PATH', 'NODE_ENV', 'NODE_OPTIONS']);
+  const NAMES = new Set([...code.matchAll(/\benv\d*\.([A-Z][A-Z0-9_]+)/g)].map(m => m[1]).filter(k => !OWN.has(k)));
   const mf = new Miniflare(convertV4MiniflareOptions({
     modules: [{ type: 'ESModule', path: 'worker.js', contents: fs.readFileSync(new URL('../dist/test-worker.js', import.meta.url), 'utf8') }],
     compatibilityDate: '2026-12-17', compatibilityFlags: ['nodejs_compat'],
     durableObjects: { API: { className: 'TestApi', useSQLite: true } },
     // An empty TRUST_PROXY: the tests set it themselves where they mean it.
-    bindings: { TRUST_PROXY: '', COACH_DISABLED: '', ...Object.fromEntries(Object.entries(env).filter(([k]) => NAMES.test(k))) },
+    bindings: { TRUST_PROXY: '', COACH_DISABLED: '', ...Object.fromEntries(Object.entries(env).filter(([k]) => NAMES.has(k) || /^(MEDIA|SHARE)_/.test(k))) },
     handleStructuredLogs: ({ level, message }) => /^gym-api on :/.test(message) || (/warn|error/.test(level) ? process.stderr : process.stdout).write(message + '\n'),
   }));
   const base = await mf.ready;
