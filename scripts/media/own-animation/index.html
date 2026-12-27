@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #1b1f24; overflow: hidden }
+  #stage { position: relative; display: inline-block; line-height: 0 }
+  #badge { position: absolute; left: 26%; top: 6%; width: 9%; height: 9%; opacity: 0 }
+  #muscle { position: absolute; left: 5%; top: 4%; width: 18%; height: 13%; border-radius: 14%;
+    background: rgba(255,255,255,.06); border: 2px solid rgba(255,140,60,.9); box-shadow: 0 0 18px rgba(255,120,40,.7), inset 0 0 12px rgba(255,120,40,.35) }
+  #muscle svg { width: 100%; height: 100% }
+  #badge svg { width: 100%; height: 100%; display: none }
+  #badge[data-kind="bad"] .bad, #badge[data-kind="good"] .good { display: block }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<div id="stage">
+  <div id="muscle"><svg viewBox="0 0 100 72"><path d="M50 14C40 10 26 12 22 26C18 42 26 58 40 58C46 58 50 52 50 46Z" fill="#ff7a2a"/><path d="M50 14C60 10 74 12 78 26C82 42 74 58 60 58C54 58 50 52 50 46Z" fill="#ff7a2a"/><path d="M50 16V46" stroke="#5a2a10" stroke-width="2"/></svg></div>
+  <div id="badge">
+    <svg class="bad" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ff3b30" fill-opacity=".18" stroke="#ff3b30" stroke-width="6"/><path d="M33 33L67 67M67 33L33 67" stroke="#ff3b30" stroke-width="10" stroke-linecap="round"/></svg>
+    <svg class="good" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#34c759" fill-opacity=".18" stroke="#34c759" stroke-width="6"/><path d="M29 52L44 66L72 36" fill="none" stroke="#34c759" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+<script type="module" src="scene.js"></script>

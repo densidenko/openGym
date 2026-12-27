@@ -169,7 +169,10 @@ The stills and animations are licensed from Gym visual, not AGPL. Only 180 px fi
 repository, CI, the web image, the demo or a self-hosted server (`scripts/catalogue/check-media.mjs`
 enforces it). Larger sizes exist only inside the APK and store packages, built on the release
 machine, or as Apple-hosted / Play asset packs. Never commit, upload or serve anything larger, and
-never feed the media to an AI tool.
+never feed the media to an AI tool. `catalogue/media-own/` is the exception: openGym's own AGPL
+stills and animations, rendered from code by `scripts/media/own-animation` (a three.js mannequin,
+`exercises/<id>.js` holds the poses) for exercises Gym visual has not drawn. The builds copy it next
+to the licensed media; an id has media in one folder or the other, never both.
 
 ## Guidelines from CONTRIBUTING.md worth knowing before changing code
 
