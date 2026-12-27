@@ -1,0 +1,55 @@
+{
+  "id": "12019",
+  "name": "dumbbell glute focused single leg romanian deadlift on bench",
+  "bodyPart": "upper legs",
+  "equipment": "dumbbell",
+  "target": "glutes",
+  "secondaryMuscles": [
+    "hamstrings",
+    "lower back",
+    "adductors",
+    "core"
+  ],
+  "category": "strength",
+  "description": "A single-leg Romanian deadlift with the rear foot on a bench, done with a deep bend in the front knee. Bending the knee while the hips travel back moves the stretch from the hamstrings into the glutes.",
+  "instructions": [
+    "Stand a stride in front of a bench, holding one dumbbell in the hand on the side of your rear leg.",
+    "Rest the top of your rear foot on the bench and shift your weight onto the front foot. The bench is only for balance.",
+    "Push your hips back and let the front knee bend as much as it can, keeping the shin vertical so the knee never moves forward.",
+    "Lower the dumbbell close along the front shin to about mid-shin, with your back flat and the torso tilted forward.",
+    "Stop when you feel a stretch deep in the glute of the front leg.",
+    "Drive through the whole front foot and squeeze the glute to stand up tall.",
+    "Finish the set, then switch legs."
+  ],
+  "mistakes": [
+    "Keeping the front knee almost straight and only pushing the hips back. The work moves into the hamstrings.",
+    "Letting the front knee slide forward over the toes, which turns the hinge into a split squat.",
+    "Pushing off the rear foot on the bench instead of standing on the front leg.",
+    "Rounding the back to reach the dumbbell lower."
+  ],
+  "tips": [
+    "Think \"knee bends, shin stays still, hips go back\" on the way down.",
+    "Keep about 90 percent of your weight over the front foot.",
+    "Go only as low as your back stays flat. Mid-shin is plenty.",
+    "Lower in about two seconds, pause briefly, then squeeze up."
+  ],
+  "muscleMap": {
+    "primaries": [
+      "gluteal"
+    ],
+    "secondaries": [
+      "hamstring",
+      "lower-back",
+      "adductors",
+      "quadriceps"
+    ],
+    "weights": {
+      "gluteal": 1,
+      "hamstring": 0.6,
+      "lower-back": 0.3,
+      "adductors": 0.3,
+      "quadriceps": 0.3
+    }
+  },
+  "textSource": "opengym"
+}

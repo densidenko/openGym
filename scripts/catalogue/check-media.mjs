@@ -52,5 +52,21 @@ for (const f of fs.existsSync(MEDIA) ? fs.readdirSync(MEDIA) : []) {
   if (!['still', 'clip', 'NOTICE.md'].includes(f)) problems.push(`catalogue/media/${f}: only still/, clip/ and NOTICE.md belong here`)
 }
 if (!fs.existsSync(path.join(MEDIA, 'NOTICE.md'))) problems.push('catalogue/media/NOTICE.md is missing (the licence requires it)')
+
+// openGym's own animations (catalogue/media-own, AGPL, scripts/media/own-animation): any size, but
+// only for an exercise that exists and has no licensed file, so the two never shadow each other.
+const OWN = path.join(ROOT, 'catalogue/media-own')
+let own = 0
+for (const [dir, re] of [['still', /^(\d{4,5})\.webp$/], ['clip', /^(\d{4,5})\.(mp4|webp)$/]]) {
+  const d = path.join(OWN, dir)
+  for (const f of fs.existsSync(d) ? fs.readdirSync(d) : []) {
+    const rel = `catalogue/media-own/${dir}/${f}`
+    const m = f.match(re)
+    if (!m) { problems.push(`${rel}: expected <id>.webp${dir === 'clip' ? ' or <id>.mp4' : ''}`); continue }
+    own++
+    if (!fs.existsSync(path.join(ROOT, 'catalogue/exercises', m[1] + '.json'))) problems.push(`${rel}: no exercise ${m[1]}`)
+    if (fs.existsSync(path.join(MEDIA, dir, f.replace(/\.webp$/, dir === 'clip' ? '.mp4' : '.webp')))) problems.push(`${rel}: exercise ${m[1]} already has licensed media in catalogue/media`)
+  }
+}
 if (problems.length) { console.error(problems.slice(0, 40).join('\n') + (problems.length > 40 ? `\n...and ${problems.length - 40} more` : '')); process.exit(1) }
-console.log(`media OK: ${n} files, all within ${MAX}x${MAX}`)
+console.log(`media OK: ${n} licensed files, all within ${MAX}x${MAX}; ${own} of openGym's own`)
