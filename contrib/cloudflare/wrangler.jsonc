@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "opengym",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Passkeys belong to this exact name: changing it later means everyone makes a new one.
+  "routes": [{ "pattern": "sidenko.uk", "custom_domain": true }],
+  "vars": { "RP_ID": "sidenko.uk", "ORIGIN": "https://sidenko.uk", "INVITE_ONLY": "1", "FIRST_USER_ADMIN": "1" },
+  "build": { "command": "node build.mjs" },
+  // Built by build-web.sh. Files are answered without running the Worker, except
+  // the animations: Safari needs byte ranges for a video (range.js),
+  // and the page itself, to send http to https.
+  "assets": { "directory": "dist/web", "binding": "ASSETS", "run_worker_first": ["/", "/api/*", "/exercise-media/clip/*"] },
+  "durable_objects": { "bindings": [{ "name": "API", "class_name": "Api" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Api"] }],
+  "observability": { "enabled": true }
+}
