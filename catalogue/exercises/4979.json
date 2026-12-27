@@ -2,11 +2,11 @@
   "id": "4979",
   "name": "ring rollout",
   "bodyPart": "waist",
-  "equipment": "suspension trainer",
+  "equipment": "rings",
   "target": "abs",
   "secondaryMuscles": [
     "core",
-    "shoulders",
+    "front delts",
     "lats"
   ],
   "category": "calisthenics",

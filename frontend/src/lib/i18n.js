@@ -7,12 +7,12 @@ import { useSyncExternalStore } from 'react'
 import {
   LANGS, INSTR_LANGS, EXERCISE_NAME_LANGS, DATE_LOCALES, DERIVED_LOCALES, RTL_LANGS,
   getLang, dateLocale, t, tn, instrFor, exerciseNameFor, exerciseNameSearchText, getVersion,
-  baseLang, derivePack, _setLangState, exerciseNameClass, descFor, mistakesFor, tipsFor, instrTranslated, _setDetailsLoader, _setDetails, _detailsFailed
-} from './i18n-core.js'
+  baseLang, derivePack, _setLangState, exerciseNameClass, exerciseOwnName, exerciseOwnNameClass, exerciseAsTypedClass, descFor, mistakesFor, tipsFor, instrTranslated, _setDetailsLoader, _setDetails, _detailsFailed
+} from './i18n-core.ts'
 
 export {
   LANGS, INSTR_LANGS, EXERCISE_NAME_LANGS, DATE_LOCALES, DERIVED_LOCALES, RTL_LANGS,
-  getLang, dateLocale, t, tn, instrFor, instrTranslated, descFor, mistakesFor, tipsFor, exerciseNameFor, exerciseNameSearchText, exerciseNameClass, baseLang
+  getLang, dateLocale, t, tn, instrFor, instrTranslated, descFor, mistakesFor, tipsFor, exerciseNameFor, exerciseNameSearchText, exerciseNameClass, exerciseOwnName, exerciseOwnNameClass, exerciseAsTypedClass, baseLang
 }
 
 // Vite code-splits locale, instruction and exercise-name packs via import.meta.glob. They are

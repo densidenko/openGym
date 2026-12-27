@@ -2,15 +2,29 @@
 // RPE / RIR from the Apple Watch: the phone says which scale the profile logs, the watch's set
 // page offers it, and the rating rides along on the setDone event into the set.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { applyEvents, bindWatchActions, bindWatchAppActions, effortFrom, patchSetIn, watchExtras, _resetWatchSync } from './watch-sync.js'
+import { applyEvents, bindWatchActions, bindWatchAppActions, effortFrom, patchSetIn, watchExtras, _resetWatchSync } from './watch-sync.ts'
 
 beforeEach(() => { localStorage.clear(); _resetWatchSync() })
 afterEach(() => _resetWatchSync())
+
+describe('the accent on the watch', () => {
+  it('sends a preset as the app draws it, and the user\'s own colour readable on black', () => {
+    expect(watchExtras({ accent: 'sky' })).toMatchObject({ accent: '#0a84ff', onAccent: '#ffffff' })
+    expect(watchExtras({})).toMatchObject({ accent: '#30d158', onAccent: '#000000' })
+    const own = watchExtras({ accent: 'custom', accentCustom: '#000080' })
+    expect(own.accent).toMatch(/^#[0-9a-f]{6}$/)
+    expect(own.accent).not.toBe('#000080')       // navy would vanish into the black screen
+    expect(own.onAccent).toMatch(/^#[0-9a-f]{6}$/)
+  })
+})
 
 describe('the scale the watch is told about', () => {
   it('only a profile that tracks effort gets the effort tile', () => {
     expect(watchExtras({ effort: 'rpe' }).effort).toBe('rpe')
     expect(watchExtras({ effort: 'rir' }).effort).toBe('rir')
+    // Timed holds that start by themselves: the watch's holds count in too, only when switched on.
+    expect(watchExtras({ autoHolds: true }).autoHolds).toBe(true)
+    expect('autoHolds' in watchExtras({})).toBe(false)
     expect(watchExtras({ showRir: true }).effort).toBe('rir')
     expect('effort' in watchExtras({ effort: 'none' })).toBe(false)
     expect('effort' in watchExtras({})).toBe(false)

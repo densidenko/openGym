@@ -2,10 +2,9 @@
   "id": "4923",
   "name": "ring reverse fly",
   "bodyPart": "shoulders",
-  "equipment": "suspension trainer",
-  "target": "delts",
+  "equipment": "rings",
+  "target": "rear delts",
   "secondaryMuscles": [
-    "rear deltoids",
     "upper back",
     "rhomboids"
   ],

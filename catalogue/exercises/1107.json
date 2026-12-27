@@ -3,11 +3,11 @@
   "name": "suspender y lateral raise",
   "bodyPart": "shoulders",
   "equipment": "suspension trainer",
-  "target": "delts",
+  "target": "side delts",
   "secondaryMuscles": [
     "upper back",
     "trapezius",
-    "rear deltoids"
+    "rear delts"
   ],
   "category": "calisthenics",
   "description": "Leaning back on the straps, you pull your arms up into a Y shape to train the shoulders and upper back.",
@@ -18,6 +18,16 @@
     "Pause at the top without shrugging.",
     "Lower slowly back to the start.",
     "Step your feet forward to make it harder."
+  ],
+  "mistakes": [
+    "Bending the elbows to help the arms up",
+    "Shrugging the shoulders toward the ears",
+    "Arching the lower back at the top"
+  ],
+  "tips": [
+    "Turn your thumbs up and keep your arms long all the way.",
+    "Draw your shoulder blades back and down as the arms rise.",
+    "Start with a small lean, since this move gets hard fast."
   ],
   "textSource": "opengym"
 }

@@ -2,10 +2,9 @@
   "id": "6259",
   "name": "ring single arm rear delt row",
   "bodyPart": "shoulders",
-  "equipment": "suspension trainer",
-  "target": "delts",
+  "equipment": "rings",
+  "target": "rear delts",
   "secondaryMuscles": [
-    "rear deltoids",
     "upper back",
     "biceps"
   ],

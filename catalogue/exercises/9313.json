@@ -2,12 +2,12 @@
   "id": "9313",
   "name": "ring isometric hold reverse ab rollout",
   "bodyPart": "waist",
-  "equipment": "suspension trainer",
+  "equipment": "rings",
   "target": "abs",
   "secondaryMuscles": [
     "core",
     "lats",
-    "shoulders"
+    "front delts"
   ],
   "category": "isometric",
   "hold": true,

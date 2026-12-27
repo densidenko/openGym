@@ -7,10 +7,10 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXIDX, registerCustom } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.ts'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
-import { _setLangState } from './lib/i18n-core.js'
+import { _setLangState } from './lib/i18n-core.ts'
 import { bindUI } from './components/ui.jsx'
 import { customExSheet, exerciseDetailSheet } from './sheets.jsx'
 
@@ -77,8 +77,8 @@ describe('custom exercise target (QA C10)', () => {
     customExSheet(null)
     const form = renderTop()
     act(() => type(form.querySelector('input.input'), 'QA Hip Thrust Pull'))
-    click(form, '.chip', 'upper legs')
-    click(form, '.chip', 'barbell')
+    click(form, '.chip', 'Upper legs')
+    click(form, '.chip', 'Barbell')
     pickMuscles(form, 'Primary muscle groups', ['Hamstrings', 'Glutes', 'Traps'])
     click(form, 'button', 'Create exercise')
     const c = S().customEx.find(x => x.n === 'QA Hip Thrust Pull')
@@ -148,9 +148,9 @@ describe('custom exercise body part', () => {
     customExSheet(null)
     const form = renderTop()
     act(() => type(form.querySelector('input.input'), 'QA Curl'))
-    click(form, '.chip', 'barbell')
+    click(form, '.chip', 'Barbell')
     pickMuscles(form, 'Primary muscle groups', ['Biceps'])
-    expect(byText(form, '.chip.on', 'upper arms')).toBeTruthy()
+    expect(byText(form, '.chip.on', 'Upper arms')).toBeTruthy()
     click(form, 'button', 'Create exercise')
     expect(S().customEx.find(x => x.n === 'QA Curl').bp).toBe('upper arms')
   })
@@ -159,8 +159,8 @@ describe('custom exercise body part', () => {
     customExSheet(null)
     const form = renderTop()
     act(() => type(form.querySelector('input.input'), 'QA Curl Plank'))
-    click(form, '.chip', 'barbell')
-    click(form, '.chip', 'waist')
+    click(form, '.chip', 'Barbell')
+    click(form, '.chip', 'Waist')
     pickMuscles(form, 'Primary muscle groups', ['Biceps'])
     click(form, 'button', 'Create exercise')
     expect(S().customEx.find(x => x.n === 'QA Curl Plank').bp).toBe('waist')

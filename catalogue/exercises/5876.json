@@ -5,7 +5,7 @@
   "equipment": "suspension trainer",
   "target": "triceps",
   "secondaryMuscles": [
-    "shoulders",
+    "front delts",
     "core"
   ],
   "category": "calisthenics",
@@ -15,7 +15,18 @@
     "Start with your arms overhead and elbows bent.",
     "Extend your arms, keeping your upper arms still.",
     "Pause when your arms are straight.",
-    "Lower back slowly."
+    "Lower back slowly.",
+    "Walk your feet back toward the anchor to make it harder."
+  ],
+  "mistakes": [
+    "Letting the elbows drop or flare out",
+    "Letting the hips sag as you lower",
+    "Moving the upper arms, which turns it into a press"
+  ],
+  "tips": [
+    "Keep your elbows pointing forward, about shoulder width apart.",
+    "Lower your hands toward your forehead slowly and stop when you feel a stretch in the triceps.",
+    "Brace your abs and glutes so your body stays in one line."
   ],
   "textSource": "opengym"
 }

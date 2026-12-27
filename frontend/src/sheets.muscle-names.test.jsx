@@ -6,10 +6,10 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXIDX, registerCustom } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.ts'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
-import { _setLangState } from './lib/i18n-core.js'
+import { _setLangState } from './lib/i18n-core.ts'
 import de from './locales/de.js'
 import { exercisePicker, exConfigSheet } from './sheets.jsx'
 import MuscleExplorer from './components/MuscleExplorer.jsx'
@@ -78,10 +78,10 @@ describe('muscle names in the rows and tags (QA C9)', () => {
     seed(custom())
     exConfigSheet(EXIDX.cqa1, null, vi.fn())
     const tags = h => [...h.querySelectorAll('.tag')].map(e => e.textContent.trim())
-    expect(tags(renderTop())).toEqual(['Glutes', 'barbell', 'Forearms', 'Hip flexors'])
+    expect(tags(renderTop())).toEqual(['Barbell', 'Upper legs', 'Glutes 56%', 'Forearms 22%', 'Hip flexors 22%'])
     // #207 Olympic lifts list their secondaries as map ids ('forearm', 'deltoids').
     exConfigSheet(EXIDX['0648'], null, vi.fn())
-    expect(tags(renderTop())).toEqual(['hamstrings', 'barbell', 'Calves', 'Forearms', 'Shoulders'])
+    expect(tags(renderTop())).toEqual(['Barbell', 'Full body', 'Quads 16%', 'Glutes 16%', 'Other 69%'])
   })
 
   it('translates them in German too — "forearm" was staying English', () => {
@@ -89,7 +89,7 @@ describe('muscle names in the rows and tags (QA C9)', () => {
     seed(custom())
     exConfigSheet(EXIDX['0648'], null, vi.fn())
     const tags = [...renderTop().querySelectorAll('.tag')].map(e => e.textContent.trim())
-    expect(tags).toEqual(['Beinbeuger', 'Langhantel', 'Waden', 'Unterarme', 'Schultern'])
+    expect(tags).toEqual(['Langhantel', 'Ganzkörper', 'Quadrizeps 16%', 'Gesäß 16%', 'Sonstiges 69%'])
     exercisePicker(vi.fn())
     const host = renderTop()
     act(() => type(host.querySelector('input.input'), 'QA Custom'))
@@ -108,7 +108,7 @@ describe('muscle names in the rows and tags (QA C9)', () => {
     expect(rowFor(host, 'marching on spot').querySelector('.ss').textContent).toBe('Herz-Kreislauf · Körpergewicht')
     exConfigSheet(EXIDX['4420'], null, vi.fn())
     const tags = [...renderTop().querySelectorAll('.tag')].map(e => e.textContent.trim())
-    expect(tags).toEqual(['Cardio', 'Herz-Kreislauf', 'Körpergewicht'])
+    expect(tags).toEqual(['Körpergewicht', 'Cardio', 'Herz-Kreislauf 38%', 'Hüftbeuger 15%', 'Sonstiges 46%'])
   })
 
   it('Muscles explorer row names the target the same way', () => {
@@ -122,23 +122,25 @@ describe('muscle names in the rows and tags (QA C9)', () => {
 
   // The muscle row used to sit above all eleven body parts, five of them spelled like muscles.
   // The zone now narrows the muscles, and once one is picked its part in each exercise is the filter.
-  it('Muscles explorer narrows muscles by zone and rows by the part the muscle plays', () => {
+  it('Muscles explorer narrows muscles by group and rows by the part the muscle plays', () => {
     seed(custom())
     const host = render(<MuscleExplorer onDetail={vi.fn()} onPlan={vi.fn()} />)
-    const chips = () => [...host.querySelectorAll('.chip[aria-pressed]')].map(e => e.textContent.replace(/\s*\d+$/, ''))
+    const chips = () => [...host.querySelectorAll('.chips:not(.mx-groups) > .chip[aria-pressed]')].map(e => e.textContent.replace(/\s*\d+$/, ''))
     const tap = (sel, text) => act(() => [...host.querySelectorAll(sel)].find(e => e.textContent.startsWith(text)).click())
-    tap('.chip', 'upper legs')
-    expect(chips()).toEqual(['Glutes', 'Quads', 'Hamstrings', 'Adductors', 'Hip flexors'])
-    tap('.chip[aria-pressed]', 'Glutes')
+    tap('.mx-groups .chip', 'Legs')
+    expect(chips()).toEqual(expect.arrayContaining(['Glutes', 'Quads', 'Hamstrings']))
+    expect(chips()).not.toContain('Biceps')
+    tap('.chips:not(.mx-groups) > .chip', 'Glutes')
     act(() => type(host.querySelector('.search input'), 'QA Custom'))
     expect(rowFor(host, 'QA Custom Thrust').querySelector('.ss').textContent).toBe('Main muscle · barbell')
     tap('.chip', 'Helper muscle')
     expect(rowFor(host, 'QA Custom Thrust')).toBeUndefined()
     tap('.chip', 'Main muscle')
     expect(rowFor(host, 'QA Custom Thrust')).toBeTruthy()
-    // A zone with one muscle picks it.
-    tap('.chip', 'shoulders')
-    expect(chips()).toEqual(['Shoulders'])
-    expect(host.querySelector('.chip[aria-pressed="true"]').textContent).toMatch(/^Shoulders/)
+    // Under a muscle it only helps with, the row names its main one.
+    tap('.chip', 'All')
+    tap('.chips:not(.mx-groups) > .chip', 'Glutes')
+    tap('.chips:not(.mx-groups) > .chip', 'Hip flexors')
+    expect(rowFor(host, 'QA Custom Thrust').querySelector('.ss').textContent).toBe('Helper muscle · Main: Glutes · barbell')
   })
 })

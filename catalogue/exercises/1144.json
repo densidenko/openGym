@@ -5,7 +5,7 @@
   "equipment": "suspension trainer",
   "target": "abs",
   "secondaryMuscles": [
-    "shoulders",
+    "front delts",
     "lats",
     "core"
   ],
@@ -18,6 +18,16 @@
     "Stop before your lower back arches.",
     "Pull back to the start with your abs.",
     "Take a smaller range if you need."
+  ],
+  "mistakes": [
+    "Letting the lower back arch as the arms go overhead",
+    "Bending the elbows to make the move easier",
+    "Folding at the hips instead of moving as one piece"
+  ],
+  "tips": [
+    "Keep your body in one line from head to heels, as in a plank.",
+    "Go only as far as you can come back from without your back arching.",
+    "Walk your feet back toward the anchor to lean lower and make it harder."
   ],
   "textSource": "opengym"
 }

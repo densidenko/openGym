@@ -19,5 +19,15 @@
     "Press up.",
     "Switch legs."
   ],
+  "mistakes": [
+    "Pushing off the back foot instead of working the front leg",
+    "Letting the front knee cave inward",
+    "Swinging the strap around instead of lowering straight down"
+  ],
+  "tips": [
+    "Keep almost all your weight on the front foot. The back foot only rests in the strap.",
+    "Hang the foot strap about knee height and stand far enough forward that your front shin stays fairly upright at the bottom.",
+    "Lower until the back knee is just above the floor, then drive up through the front heel."
+  ],
   "textSource": "opengym"
 }
