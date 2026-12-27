@@ -1,0 +1,16 @@
+{
+  "name": "opengym-cloudflare",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.js",
+    "test:api": "sh test/api.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "wrangler": "^4.177.0"
+  }
+}
