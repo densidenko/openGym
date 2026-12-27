@@ -1,7 +1,7 @@
 // openGym on Cloudflare Workers: static assets for the app, one Durable Object for api/.
 import { DurableObject } from 'cloudflare:workers';
 import { handleAsNodeRequest } from 'cloudflare:node';
-import { boot, modules } from './dist/api.js';
+import { boot, files, modules } from './dist/api.js';
 import { ranged } from './range.js';
 import { createFs } from './sqlite-fs.js';
 
@@ -13,6 +13,20 @@ const KEEP_LOADED_MS = 45000;
 const WAKE_MS = 5 * 60000;
 
 let ports = 1024;                   // handleAsNodeRequest finds a server by port, per isolate
+
+// The runtime has no redirect: 'error', which sign-in through a provider asks for.
+async function strictFetch(url, init) {
+  if (init?.redirect !== 'error') return fetch(url, init);
+  const res = await fetch(url, { ...init, redirect: 'manual' });
+  if ([301, 302, 303, 307, 308].includes(res.status)) throw new TypeError('unexpected redirect');
+  return res;
+}
+
+// Nor does its verify() take a KeyObject inside { key }: the same key goes in as PEM.
+const crypto = {
+  ...modules.crypto,
+  verify: (hash, data, o, sig) => modules.crypto.verify(hash, data, o?.key?.type === 'public' ? { ...o, key: o.key.export({ type: 'spki', format: 'pem' }) } : o, sig),
+};
 
 export class Api extends DurableObject {
   constructor(ctx, env) {
@@ -31,7 +45,8 @@ export class Api extends DurableObject {
       fs.mkdirSync('/data', { recursive: true });
       fs.writeFileSync('/data/db.json', JSON.stringify({ invites: [{ code: vars.FIRST_INVITE.toUpperCase(), created: new Date().toISOString() }] }), { mode: 0o600 });
     }
-    boot({ process: proc, modules: { ...modules, fs } });
+    const withFiles = { ...fs, readFileSync: (p, o) => files[p] ?? fs.readFileSync(p, o) };
+    boot({ process: proc, fetch: strictFetch, modules: { ...modules, crypto, fs: withFiles } });
     ctx.blockConcurrencyWhile(async () => { if (await ctx.storage.getAlarm() == null) await ctx.storage.setAlarm(Date.now() + KEEP_LOADED_MS); });
   }
 
